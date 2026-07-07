@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aamana Bibi - Full Stack Developer">
+    <title>Aamana Bibi - Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-main: #0a070d;
+            --bg-soft: #16101e;
+            --ink: #e9e2f0;
+            --sage: #6b1f3d;
+            --accent: #8a5fb8;
+            --gold: #a8853f;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 0%, rgba(107, 31, 61, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 85% 15%, rgba(138, 95, 184, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at top, #1c1224 0%, #0a070d 55%, #050308 100%);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 12, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(107, 31, 61, 0.2);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            padding: 1rem 2rem;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sage);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Header Hero Section */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 120px 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(107, 31, 61, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(30px, -30px);
+            }
+        }
+
+        /* Left Column - Content */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .name-section {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .profile-pic-small {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(107, 31, 61, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-pic-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.25;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 55%, var(--sage) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(138, 95, 184, 0.25);
+        }
+
+        .hero-content .title {
+            font-size: 1.3rem;
+            color: var(--sage);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            color: rgba(232, 230, 227, 0.85);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        /* CTA Buttons */
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sage) 0%, #5e1620 100%);
+            color: #e8e6e3;
+            box-shadow: 0 10px 25px rgba(107, 31, 61, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(107, 31, 61, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--ink);
+            border: 2px solid var(--sage);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(107, 31, 61, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(107, 31, 61, 0.1);
+            border: 2px solid var(--sage);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sage);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--sage);
+            color: #e8e6e3;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(107, 31, 61, 0.3);
+        }
+
+        /* Right Column - Image & Stats */
+        .hero-visual {
+            position: relative;
+            z-index: 10;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            aspect-ratio: 1;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(107, 31, 61, 0.4);
+            background: linear-gradient(135deg, var(--bg-soft) 0%, var(--bg-main) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 1;
+        }
+
+        .image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: none;
+            pointer-events: none;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: #16151a;
+            border: 1px solid rgba(107, 31, 61, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            background: rgba(107, 31, 61, 0.06);
+            border-color: var(--sage);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--sage);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(232, 230, 227, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* Skills Section */
+        section {
+            padding: 5rem 4rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 55%, var(--sage) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(138, 95, 184, 0.2);
+        }
+
+        /* Expertise Grid */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .expertise-domain {
+            background: #16151a;
+            border: 1.5px solid rgba(107, 31, 61, 0.2);
+            padding: 2.5rem;
+            border-radius: 12px;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .expertise-domain:hover {
+            background: linear-gradient(135deg, rgba(107, 31, 61, 0.06) 0%, rgba(138, 95, 184, 0.06) 100%);
+            border-color: var(--sage);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(107, 31, 61, 0.25);
+        }
+
+        .expertise-domain h3 {
+            font-size: 1.3rem;
+            color: var(--sage);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .expertise-domain p {
+            font-size: 0.95rem;
+            color: rgba(232, 230, 227, 0.8);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .tech-stack span {
+            background: rgba(107, 31, 61, 0.15);
+            color: var(--sage);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(107, 31, 61, 0.3);
+            transition: var(--transition);
+        }
+
+        .expertise-domain:hover .tech-stack span {
+            background: rgba(107, 31, 61, 0.25);
+            border-color: var(--sage);
+        }
+
+        /* Experience Section */
+        .experience-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .experience-card {
+            background: rgba(107, 31, 61, 0.06);
+            border-left: 4px solid var(--sage);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .experience-card:hover {
+            background: rgba(107, 31, 61, 0.12);
+            transform: translateX(10px);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-header h3 {
+            color: var(--sage);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .experience-header span {
+            color: rgba(232, 230, 227, 0.6);
+            font-size: 0.95rem;
+        }
+
+        .experience-card p {
+            color: rgba(232, 230, 227, 0.85);
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .experience-company {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #16151a;
+            border: 1px solid rgba(107, 31, 61, 0.2);
+            border-radius: 16px;
+            margin: 3rem auto;
+            max-width: 600px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .contact-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(232, 230, 227, 0.85);
+        }
+
+        .contact-item a {
+            color: var(--sage);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 100px 2rem 2rem;
+            }
+
+            .name-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .profile-pic-small {
+                width: 100px;
+                height: 100px;
+            }
+
+            nav ul {
+                padding: 1rem;
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 1rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                min-height: auto;
+                padding: 80px 1.5rem 2rem;
+            }
+
+            .name-section {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .profile-pic-small {
+                width: 80px;
+                height: 80px;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .expertise-domain {
+                padding: 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-content .title {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+
+            .badge {
+                padding: 0.8rem 1rem;
+                font-size: 0.8rem;
+                bottom: -15px;
+                right: -15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.8rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <div class="hero-content">
+            <div class="name-section">
+                <div>
+                    <span class="title">Full Stack Developer</span>
+                    <h1>Aamana Bibi</h1>
+                </div>
+            </div>
+            <p>I build complete web applications, front to back. Strong in React and modern JavaScript. Solid backend
+                skills in Java and Python. I connect everything with clean API integration. Comfortable with both
+                MongoDB and MySQL. C++ and OOP form my core foundation.</p>
+
+            <div class="cta-group">
+                <button class="btn btn-primary" onclick="scrollToSection('contact')">Get in Touch</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('skills')">View Skills</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Backend Languages</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">8+</span>
+                    <span class="stat-label">Technologies</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Commitment</span>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Core Expertise</h2>
+        <div class="expertise-grid">
+            <div class="expertise-domain scroll-reveal">
+                <h3>Frontend Development</h3>
+                <p>Build responsive, interactive user interfaces using core web technologies and React.</p>
+                <div class="tech-stack">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>React</span>
+                </div>
+            </div>
+
+            <div class="expertise-domain scroll-reveal">
+                <h3>Backend & APIs</h3>
+                <p>Build server-side logic and connect systems together with clean, working APIs.</p>
+                <div class="tech-stack">
+                    <span>Java</span>
+                    <span>Python</span>
+                    <span>API Integration</span>
+                </div>
+            </div>
+
+            <div class="expertise-domain scroll-reveal">
+                <h3>Databases</h3>
+                <p>Design and manage data across relational and NoSQL systems.</p>
+                <div class="tech-stack">
+                    <span>MySQL</span>
+                    <span>MongoDB</span>
+                </div>
+            </div>
+
+            <div class="expertise-domain scroll-reveal">
+                <h3>Systems & Foundations</h3>
+                <p>Strong grasp of object-oriented programming and core problem solving.</p>
+                <div class="tech-stack">
+                    <span>C++</span>
+                    <span>OOP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-cta scroll-reveal">
+            <h2>Let's Build Something</h2>
+            <p>Ready to collaborate on your next project? Reach out anytime.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📞</span>
+                    <a href="tel:+92XXXXXXXXXX">+92 310 5993497</a>
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <a href="mailto:aamanabibi@example.com">aamanabibi@example.com</a>
+                </div>
+            </div>
+            <p style="color: rgba(232, 230, 227, 0.7); font-size: 0.9rem; margin-top: 1rem;">📍 Pakistan</p>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll to sections
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Intersection Observer for scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-reveal elements
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section, header');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.style.color = 'var(--ink)';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--sage)';
+                }
+            });
+        });
+
+        // Smooth navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    scrollToSection(href.slice(1));
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
